@@ -253,47 +253,45 @@ async function enableNotifications() {
   }
 }
 
-async function checkReminders() {
-  if (!("Notification" in window) ||
-      Notification.permission !== "granted") return;
+async function programmerRappels() {
+  try {
+    const pending = await LocalNotifications.getPending();
 
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  const tomorrowKey = dateKey(tomorrow);
-  const now = new Date();
-
-  if (now.getHours() < settings.reminderHour) return;
-
-  for (const item of collections) {
-    if (item.date !== tomorrowKey || item.reminded) continue;
-
-    const message = `Pense à sortir : ${item.type} demain !`;
-
-    if ("serviceWorker" in navigator) {
-      const registration = await navigator.serviceWorker.ready;
-
-      await registration.showNotification("SORT-TA-POUB 🌿", {
-        body: message,
-        icon: "./icon-192.png"
-      });
-    } else {
-      new Notification("SORT-TA-POUB 🌿", {
-        body: message
+    if (pending.notifications.length > 0) {
+      await LocalNotifications.cancel({
+        notifications: pending.notifications
       });
     }
 
-    item.reminded = true;
-    saveCollections();
+    const maintenant = new Date();
+
+    const notifications = collections
+      .map((item, index) => {
+        const dateRappel = new Date(item.date + "T00:00:00");
+        dateRappel.setDate(dateRappel.getDate() - 1);
+        dateRappel.setHours(settings.reminderHour, 0, 0, 0);
+
+        return {
+          id: index + 1,
+          title: "SORT-TA-POUB 🌿",
+          body: `Pense à sortir : ${item.type} demain !`,
+          schedule: { at: dateRappel }
+        };
+      })
+      .filter(notification => notification.schedule.at > maintenant);
+
+    if (notifications.length > 0) {
+      await LocalNotifications.schedule({ notifications });
+    }
+
+    console.log("Rappels Android programmés !");
+  } catch (error) {
+    console.error("Erreur de programmation :", error);
   }
 }
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(error => {
-    console.error("Service Worker :", error);
-  });
-}
-
 displayCollections();
-checkReminders();
-setInterval(checkReminders, 60000);
+
+if (Capacitor.isNativePlatform()) {
+  programmerRappels();
+}
