@@ -224,9 +224,13 @@ form.addEventListener("submit", event => {
   });
 
   saveCollections();
-  displayCollections();
-  form.reset();
-});
+displayCollections();
+
+if (Capacitor.isNativePlatform()) {
+  programmerRappels();
+}
+
+form.reset();
 
 list.addEventListener("click", event => {
   const id = Number(event.target.dataset.delete);
