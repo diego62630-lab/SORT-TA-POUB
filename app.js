@@ -238,23 +238,20 @@ list.addEventListener("click", event => {
   displayCollections();
 });
 async function enableNotifications() {
-  if (!("Notification" in window)) {
-    alert("Les notifications ne sont pas disponibles sur ce navigateur.");
-    return;
-  }
+  try {
+    const permission = await LocalNotifications.requestPermissions();
 
-  const permission = await Notification.requestPermission();
-
-  if (permission === "granted") {
-    alert("Notifications autorisées !");
-    checkReminders();
-  } else {
-    alert("Autorisation des notifications refusée.");
+    if (permission.display === "granted") {
+      alert("Notifications Android autorisées !");
+      await programmerRappels();
+    } else {
+      alert("Autorisation des notifications refusée.");
+    }
+  } catch (error) {
+    console.error("Erreur notifications :", error);
+    alert("Impossible d'activer les notifications.");
   }
 }
-
-document.getElementById("notificationButton")
-  .addEventListener("click", enableNotifications);
 
 async function checkReminders() {
   if (!("Notification" in window) ||
