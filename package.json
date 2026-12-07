@@ -1,10 +1,11 @@
+
 {
   "name": "sort-ta-poub",
   "version": "1.0.0",
   "private": true,
   "description": "Application Android SORT-TA-POUB",
   "scripts": {
-    "build": "mkdir -p www resources && cp index.html style.css app.js manifest.json sw.js www/ && cp icon.png resources/icon.png"
+    "build": "mkdir -p www resources && cp index.html style.css manifest.json sw.js www/ && cp icon.png resources/icon.png && esbuild app.js --bundle --format=iife --outfile=www/app.js"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
@@ -13,6 +14,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
-    "@capacitor/assets": "^3.0.5"
+    "@capacitor/assets": "^3.0.5",
+    "esbuild": "^0.25.0"
   }
 }
