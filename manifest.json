@@ -1,13 +1,18 @@
+
 {
-  "name": "SORT-TA-POUB",
-  "short_name": "SORT-TA-POUB",
-  "description": "Ne rate plus jamais la collecte de tes poubelles !",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F4F1E8",
-  "theme_color": "#183D2B",
-  "lang": "fr",
-  "icons": []
+  "name": "sort-ta-poub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application Android SORT-TA-POUB",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html style.css app.js manifest.json sw.js www/"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/local-notifications": "^7.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
 }
