@@ -1,10 +1,11 @@
+
 {
   "name": "sort-ta-poub",
   "version": "1.0.0",
   "private": true,
   "description": "Application Android SORT-TA-POUB",
   "scripts": {
-    "build": "echo Build SORT-TA-POUB"
+    "build": "mkdir -p www && cp index.html style.css app.js manifest.json sw.js www/"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
