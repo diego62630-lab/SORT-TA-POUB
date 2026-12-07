@@ -1,0 +1,47 @@
+name: Construire SORT-TA-POUB Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Préparer les fichiers
+        run: npm run build
+
+      - name: Installer Android
+        run: npx cap add android
+
+      - name: Synchroniser Android
+        run: npx cap sync android
+
+      - name: Construire le APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Récupérer le APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SORT-TA-POUB-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
