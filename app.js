@@ -7,38 +7,63 @@ const settings = {
 
 const STORAGE_KEY = "sorttapoub_collections";
 
+
 let collections = JSON.parse(
   localStorage.getItem(STORAGE_KEY) || "[]"
 );
 
-// Calendrier initial SORT-TA-POUB
-if (collections.length === 0) {
-  collections = [
-    {
-      id: 20261214,
-      type: "Verre",
-      date: "2026-12-14",
-      reminded: false
-    },
-    {
-      id: 20261221,
-      type: "Verre",
-      date: "2026-12-21",
-      reminded: false
-    },
-    {
-      id: 20261228,
-      type: "Verre",
-      date: "2026-12-28",
-      reminded: false
-    }
-  ];
+// Calendrier vérifié sur la photo officielle
+const calendrierInitial = [
+  // DÉCEMBRE 2026
+  ["Ordures ménagères", "2026-12-01"],
+  ["Emballages", "2026-12-02"],
+  ["Verre", "2026-12-07"],
+  ["Papiers et cartons", "2026-12-09"],
+  ["Verre", "2026-12-14"],
+  ["Ordures ménagères", "2026-12-15"],
+  ["Emballages", "2026-12-16"],
+  ["Verre", "2026-12-21"],
+  ["Papiers et cartons", "2026-12-23"],
+  ["Verre", "2026-12-28"],
+  ["Ordures ménagères", "2026-12-29"],
+  ["Emballages", "2026-12-30"],
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(collections)
+  // JANVIER 2027
+  ["Verre", "2027-01-04"],
+  ["Papiers et cartons", "2027-01-06"],
+  ["Verre", "2027-01-11"],
+  ["Ordures ménagères", "2027-01-12"],
+  ["Emballages", "2027-01-13"],
+  ["Verre", "2027-01-18"],
+  ["Papiers et cartons", "2027-01-20"],
+  ["Verre", "2027-01-25"],
+  ["Ordures ménagères", "2027-01-26"],
+  ["Emballages", "2027-01-27"]
+];
+
+// Ajouter les dates sans créer de doublons
+calendrierInitial.forEach(([type, date]) => {
+  const existe = collections.some(
+    item => item.type === type && item.date === date
   );
-}
+
+  if (!existe) {
+    collections.push({
+      id: Number(date.replaceAll("-", "")) + type.length,
+      type,
+      date,
+      reminded: false
+    });
+  }
+});
+
+collections.sort((a, b) => a.date.localeCompare(b.date));
+
+localStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(collections)
+);
+
 const main = document.querySelector("main");
 
 main.insertAdjacentHTML("beforeend", `
