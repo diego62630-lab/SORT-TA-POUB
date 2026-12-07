@@ -39,14 +39,6 @@ if (collections.length === 0) {
     JSON.stringify(collections)
   );
 }
-
-  ];
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(collections)
-  );
-}
 const main = document.querySelector("main");
 
 main.insertAdjacentHTML("beforeend", `
