@@ -147,9 +147,38 @@ function displayCollections() {
     const d = new Date(next.date + "T12:00:00");
 
     nextCollection.innerHTML = `
-      <h2>${binIcon(next.type)}${next.type}</h2>
-      <p>Prochaine collecte : ${d.toLocaleDateString("fr-FR")}</p>
-      <p>Prépare ta poubelle pour la veille à 19 h !</p>
+      <div style="
+        padding:20px;
+        border-left:6px solid ${getBinColor(next.type)};
+        border-radius:14px;
+        background:#F1F4EA;
+      ">
+        <div style="font-size:13px;color:#71816F;font-weight:bold;">
+          À PRÉPARER
+        </div>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:12px;
+          margin:14px 0;
+        ">
+          <span style="transform:scale(1.7);margin:8px;">
+            ${binIcon(next.type)}
+          </span>
+          <strong style="font-size:21px;color:#183D2B;">
+            ${next.type}
+          </strong>
+        </div>
+
+        <div style="font-size:25px;font-weight:bold;color:#183D2B;">
+          ${d.toLocaleDateString("fr-FR")}
+        </div>
+
+        <p style="margin-top:10px;">
+          🌙 Pense à sortir ta poubelle la veille à 19 h !
+        </p>
+      </div>
     `;
   } else {
     nextCollection.innerHTML = `
