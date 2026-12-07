@@ -1,4 +1,3 @@
-
 const settings = {
   commune: "Hesdin-l'Abbé",
   postalCode: "62360",
@@ -7,14 +6,12 @@ const settings = {
 
 const STORAGE_KEY = "sorttapoub_collections";
 
-
 let collections = JSON.parse(
   localStorage.getItem(STORAGE_KEY) || "[]"
 );
 
-// Calendrier vérifié sur la photo officielle
+// Calendrier décembre 2026 et janvier 2027
 const calendrierInitial = [
-  // DÉCEMBRE 2026
   ["Ordures ménagères", "2026-12-01"],
   ["Emballages", "2026-12-02"],
   ["Verre", "2026-12-07"],
@@ -27,8 +24,6 @@ const calendrierInitial = [
   ["Verre", "2026-12-28"],
   ["Ordures ménagères", "2026-12-29"],
   ["Emballages", "2026-12-30"],
-
-  // JANVIER 2027
   ["Verre", "2027-01-04"],
   ["Papiers et cartons", "2027-01-06"],
   ["Verre", "2027-01-11"],
@@ -41,7 +36,6 @@ const calendrierInitial = [
   ["Emballages", "2027-01-27"]
 ];
 
-// Ajouter les dates sans créer de doublons
 calendrierInitial.forEach(([type, date]) => {
   const existe = collections.some(
     item => item.type === type && item.date === date
@@ -58,11 +52,7 @@ calendrierInitial.forEach(([type, date]) => {
 });
 
 collections.sort((a, b) => a.date.localeCompare(b.date));
-
-localStorage.setItem(
-  STORAGE_KEY,
-  JSON.stringify(collections)
-);
+localStorage.setItem(STORAGE_KEY, JSON.stringify(collections));
 
 const main = document.querySelector("main");
 
@@ -102,10 +92,7 @@ const list = document.getElementById("collectionList");
 dateInput.min = new Date().toLocaleDateString("en-CA");
 
 function saveCollections() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(collections)
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collections));
 }
 
 function dateKey(date) {
@@ -116,18 +103,36 @@ function dateKey(date) {
     String(d.getDate()).padStart(2, "0")
   ].join("-");
 }
-
-
-function getBinClass(type) {
+// Petites poubelles colorées
+function getBinColor(type) {
   const colors = {
-    "Ordures ménagères": "bin-grey",
-    "Emballages": "bin-yellow",
-    "Papiers et cartons": "bin-blue",
-    "Verre": "bin-green",
-    "Déchets verts": "bin-vegetal"
+    "Ordures ménagères": "#777D82",
+    "Emballages": "#F2C230",
+    "Papiers et cartons": "#2585D8",
+    "Verre": "#25834A",
+    "Déchets verts": "#79A943"
   };
 
-  return colors[type] || "bin-grey";
+  return colors[type] || "#777D82";
+}
+
+function binIcon(type) {
+  const color = getBinColor(type);
+
+  return `
+    <span aria-hidden="true" style="
+      display:inline-block;
+      position:relative;
+      width:17px;
+      height:20px;
+      margin-right:9px;
+      background:${color};
+      border-radius:3px 3px 5px 5px;
+      border-top:4px solid ${color};
+      box-shadow:inset 5px 0 rgba(255,255,255,0.18);
+      vertical-align:middle;
+    "></span>
+  `;
 }
 
 function displayCollections() {
@@ -135,7 +140,6 @@ function displayCollections() {
 
   const today = dateKey(new Date());
   const upcoming = collections.filter(item => item.date >= today);
-
   const next = upcoming[0];
   const nextCollection = document.getElementById("nextCollection");
 
@@ -143,10 +147,7 @@ function displayCollections() {
     const d = new Date(next.date + "T12:00:00");
 
     nextCollection.innerHTML = `
-      <h2>
-        <span class="mini-bin ${getBinClass(next.type)}"></span>
-        ${next.type}
-      </h2>
+      <h2>${binIcon(next.type)}${next.type}</h2>
       <p>Prochaine collecte : ${d.toLocaleDateString("fr-FR")}</p>
       <p>Prépare ta poubelle pour la veille à 19 h !</p>
     `;
@@ -166,10 +167,7 @@ function displayCollections() {
     <h3>Mes prochaines collectes</h3>
     ${upcoming.map(item => `
       <div class="collection-entry">
-        <strong>
-          <span class="mini-bin ${getBinClass(item.type)}"></span>
-          ${item.type}
-        </strong>
+        <strong>${binIcon(item.type)}${item.type}</strong>
         <span>${new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR")}</span>
         <button type="button" data-delete="${item.id}">
           Supprimer
@@ -179,8 +177,35 @@ function displayCollections() {
   `;
 }
 
+form.addEventListener("submit", event => {
+  event.preventDefault();
 
+  const type = document.getElementById("binType").value;
+  const date = dateInput.value;
 
+  if (!date) return;
+
+  collections.push({
+    id: Date.now(),
+    type,
+    date,
+    reminded: false
+  });
+
+  saveCollections();
+  displayCollections();
+  form.reset();
+});
+
+list.addEventListener("click", event => {
+  const id = Number(event.target.dataset.delete);
+
+  if (!id) return;
+
+  collections = collections.filter(item => item.id !== id);
+  saveCollections();
+  displayCollections();
+});
 async function enableNotifications() {
   if (!("Notification" in window)) {
     alert("Les notifications ne sont pas disponibles sur ce navigateur.");
@@ -219,6 +244,7 @@ async function checkReminders() {
 
     if ("serviceWorker" in navigator) {
       const registration = await navigator.serviceWorker.ready;
+
       await registration.showNotification("SORT-TA-POUB 🌿", {
         body: message,
         icon: "./icon-192.png"
