@@ -1,0 +1,13 @@
+{
+  "name": "SORT-TA-POUB",
+  "short_name": "SORT-TA-POUB",
+  "description": "Ne rate plus jamais la collecte de tes poubelles !",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1E8",
+  "theme_color": "#183D2B",
+  "lang": "fr",
+  "icons": []
+}
