@@ -117,11 +117,23 @@ function dateKey(date) {
   ].join("-");
 }
 
+
+function getBinClass(type) {
+  const colors = {
+    "Ordures ménagères": "bin-grey",
+    "Emballages": "bin-yellow",
+    "Papiers et cartons": "bin-blue",
+    "Verre": "bin-green",
+    "Déchets verts": "bin-vegetal"
+  };
+
+  return colors[type] || "bin-grey";
+}
+
 function displayCollections() {
   collections.sort((a, b) => a.date.localeCompare(b.date));
 
   const today = dateKey(new Date());
-
   const upcoming = collections.filter(item => item.date >= today);
 
   const next = upcoming[0];
@@ -129,8 +141,12 @@ function displayCollections() {
 
   if (next) {
     const d = new Date(next.date + "T12:00:00");
+
     nextCollection.innerHTML = `
-      <h2>${next.type}</h2>
+      <h2>
+        <span class="mini-bin ${getBinClass(next.type)}"></span>
+        ${next.type}
+      </h2>
       <p>Prochaine collecte : ${d.toLocaleDateString("fr-FR")}</p>
       <p>Prépare ta poubelle pour la veille à 19 h !</p>
     `;
@@ -150,7 +166,10 @@ function displayCollections() {
     <h3>Mes prochaines collectes</h3>
     ${upcoming.map(item => `
       <div class="collection-entry">
-        <strong>${item.type}</strong>
+        <strong>
+          <span class="mini-bin ${getBinClass(item.type)}"></span>
+          ${item.type}
+        </strong>
         <span>${new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR")}</span>
         <button type="button" data-delete="${item.id}">
           Supprimer
@@ -160,35 +179,7 @@ function displayCollections() {
   `;
 }
 
-form.addEventListener("submit", event => {
-  event.preventDefault();
 
-  const type = document.getElementById("binType").value;
-  const date = dateInput.value;
-
-  if (!date) return;
-
-  collections.push({
-    id: Date.now(),
-    type,
-    date,
-    reminded: false
-  });
-
-  saveCollections();
-  displayCollections();
-  form.reset();
-});
-
-list.addEventListener("click", event => {
-  const id = Number(event.target.dataset.delete);
-
-  if (!id) return;
-
-  collections = collections.filter(item => item.id !== id);
-  saveCollections();
-  displayCollections();
-});
 
 async function enableNotifications() {
   if (!("Notification" in window)) {
