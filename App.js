@@ -1,38 +1,201 @@
 
-const nextCollection = document.getElementById("nextCollection");
-
-// Configuration de l'application
 const settings = {
   commune: "Hesdin-l'Abbé",
   postalCode: "62360",
-  reminderHour: 19,
-  reminderDayBefore: true
+  reminderHour: 19
 };
 
-// Affichage du calendrier en attente
-function displayCollectionInfo() {
-  nextCollection.innerHTML = `
-    <h2>Calendrier à configurer</h2>
-    <p>
-      Nous préparons les jours officiels de collecte
-      pour ${settings.commune}.
-    </p>
-    <p class="status">🌱 Rappel souhaité : la veille à 19 h</p>
-  `;
-}
+const STORAGE_KEY = "sorttapoub_collections";
 
-// Enregistrement des préférences
-function saveSettings() {
+let collections = JSON.parse(
+  localStorage.getItem(STORAGE_KEY) || "[]"
+);
+
+const main = document.querySelector("main");
+
+main.insertAdjacentHTML("beforeend", `
+  <section class="card calendar-card">
+    <h2>📅 Mon calendrier</h2>
+    <p>Ajoute tes prochaines dates de collecte.</p>
+
+    <form id="collectionForm">
+      <label for="binType">Type de poubelle</label>
+      <select id="binType" required>
+        <option value="Ordures ménagères">🗑️ Ordures ménagères</option>
+        <option value="Emballages">♻️ Emballages</option>
+        <option value="Papiers et cartons">📦 Papiers et cartons</option>
+        <option value="Verre">🍾 Verre</option>
+        <option value="Déchets verts">🍃 Déchets verts</option>
+      </select>
+
+      <label for="collectionDate">Date de collecte</label>
+      <input type="date" id="collectionDate" required>
+
+      <button type="submit">Ajouter la collecte</button>
+    </form>
+
+    <button type="button" id="notificationButton">
+      🔔 Activer les notifications
+    </button>
+
+    <div id="collectionList"></div>
+  </section>
+`);
+
+const form = document.getElementById("collectionForm");
+const dateInput = document.getElementById("collectionDate");
+const list = document.getElementById("collectionList");
+
+dateInput.min = new Date().toLocaleDateString("en-CA");
+
+function saveCollections() {
   localStorage.setItem(
-    "sorttapoub_settings",
-    JSON.stringify(settings)
+    STORAGE_KEY,
+    JSON.stringify(collections)
   );
 }
 
-// Initialisation
-function initApp() {
-  saveSettings();
-  displayCollectionInfo();
+function dateKey(date) {
+  const d = new Date(date);
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
 }
 
-initApp();
+function displayCollections() {
+  collections.sort((a, b) => a.date.localeCompare(b.date));
+
+  const today = dateKey(new Date());
+
+  const upcoming = collections.filter(item => item.date >= today);
+
+  const next = upcoming[0];
+  const nextCollection = document.getElementById("nextCollection");
+
+  if (next) {
+    const d = new Date(next.date + "T12:00:00");
+    nextCollection.innerHTML = `
+      <h2>${next.type}</h2>
+      <p>Prochaine collecte : ${d.toLocaleDateString("fr-FR")}</p>
+      <p>Prépare ta poubelle pour la veille à 19 h !</p>
+    `;
+  } else {
+    nextCollection.innerHTML = `
+      <h2>Aucune collecte programmée</h2>
+      <p>Ajoute une date dans ton calendrier.</p>
+    `;
+  }
+
+  if (!upcoming.length) {
+    list.innerHTML = "<p>Aucune prochaine collecte enregistrée.</p>";
+    return;
+  }
+
+  list.innerHTML = `
+    <h3>Mes prochaines collectes</h3>
+    ${upcoming.map(item => `
+      <div class="collection-entry">
+        <strong>${item.type}</strong>
+        <span>${new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR")}</span>
+        <button type="button" data-delete="${item.id}">
+          Supprimer
+        </button>
+      </div>
+    `).join("")}
+  `;
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const type = document.getElementById("binType").value;
+  const date = dateInput.value;
+
+  if (!date) return;
+
+  collections.push({
+    id: Date.now(),
+    type,
+    date,
+    reminded: false
+  });
+
+  saveCollections();
+  displayCollections();
+  form.reset();
+});
+
+list.addEventListener("click", event => {
+  const id = Number(event.target.dataset.delete);
+
+  if (!id) return;
+
+  collections = collections.filter(item => item.id !== id);
+  saveCollections();
+  displayCollections();
+});
+
+async function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("Les notifications ne sont pas disponibles sur ce navigateur.");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    alert("Notifications autorisées !");
+    checkReminders();
+  } else {
+    alert("Autorisation des notifications refusée.");
+  }
+}
+
+document.getElementById("notificationButton")
+  .addEventListener("click", enableNotifications);
+
+async function checkReminders() {
+  if (!("Notification" in window) ||
+      Notification.permission !== "granted") return;
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const tomorrowKey = dateKey(tomorrow);
+  const now = new Date();
+
+  if (now.getHours() < settings.reminderHour) return;
+
+  for (const item of collections) {
+    if (item.date !== tomorrowKey || item.reminded) continue;
+
+    const message = `Pense à sortir : ${item.type} demain !`;
+
+    if ("serviceWorker" in navigator) {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.showNotification("SORT-TA-POUB 🌿", {
+        body: message,
+        icon: "./icon-192.png"
+      });
+    } else {
+      new Notification("SORT-TA-POUB 🌿", {
+        body: message
+      });
+    }
+
+    item.reminded = true;
+    saveCollections();
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(error => {
+    console.error("Service Worker :", error);
+  });
+}
+
+displayCollections();
+checkReminders();
+setInterval(checkReminders, 60000);
