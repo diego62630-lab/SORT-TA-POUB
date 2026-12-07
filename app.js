@@ -10,7 +10,34 @@ const STORAGE_KEY = "sorttapoub_collections";
 let collections = JSON.parse(
   localStorage.getItem(STORAGE_KEY) || "[]"
 );
+// Calendrier initial SORT-TA-POUB
+if (!localStorage.getItem(STORAGE_KEY)) {
+  collections = [
+    {
+      id: 20261214,
+      type: "Verre",
+      date: "2026-12-14",
+      reminded: false
+    },
+    {
+      id: 20261221,
+      type: "Verre",
+      date: "2026-12-21",
+      reminded: false
+    },
+    {
+      id: 20261228,
+      type: "Verre",
+      date: "2026-12-28",
+      reminded: false
+    }
+  ];
 
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(collections)
+  );
+}
 const main = document.querySelector("main");
 
 main.insertAdjacentHTML("beforeend", `
