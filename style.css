@@ -247,3 +247,50 @@ footer {
   font-weight: bold;
 }
 
+/* PETITES POUBELLES COLORÉES */
+
+.mini-bin {
+  display: inline-block;
+  position: relative;
+  width: 17px;
+  height: 19px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-radius: 2px 2px 4px 4px;
+  background: var(--bin-color);
+}
+
+.mini-bin::before {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 3px;
+  left: -2px;
+  top: -4px;
+  border-radius: 3px;
+  background: var(--bin-color);
+}
+
+.mini-bin::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 10px;
+  left: 7px;
+  top: 5px;
+  border-left: 2px solid rgba(255,255,255,0.65);
+  border-right: 2px solid rgba(255,255,255,0.65);
+}
+
+.bin-grey { --bin-color: #777D82; }
+.bin-yellow { --bin-color: #F2C230; }
+.bin-blue { --bin-color: #2585D8; }
+.bin-green { --bin-color: #25834A; }
+.bin-vegetal { --bin-color: #79A943; }
+
+.collection-entry strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
