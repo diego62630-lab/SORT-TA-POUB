@@ -156,3 +156,94 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* CALENDRIER SORT-TA-POUB */
+
+.calendar-card {
+  margin-top: 20px;
+}
+
+.calendar-card > p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+#collectionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#collectionForm label {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#collectionForm select,
+#collectionForm input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #F7F7F1;
+  color: var(--text);
+  font-size: 15px;
+}
+
+#collectionForm button,
+#notificationButton {
+  border: none;
+  border-radius: 13px;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#notificationButton {
+  width: 100%;
+  background: var(--green-light);
+}
+
+#collectionList {
+  margin-top: 25px;
+}
+
+#collectionList h3 {
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.collection-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #F4F5ED;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.collection-entry strong {
+  color: var(--green);
+}
+
+.collection-entry span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.collection-entry button {
+  align-self: flex-start;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #E8DCD2;
+  color: #70452F;
+  font-weight: bold;
+}
+
