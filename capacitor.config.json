@@ -1,0 +1,13 @@
+
+{
+  "appId": "com.diego62630.sorttapoub",
+  "appName": "SORT-TA-POUB",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#718b76"
+    }
+  }
+}
