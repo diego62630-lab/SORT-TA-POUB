@@ -1,0 +1,158 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #F4F1E8;
+  --card: #FFFFFF;
+  --green: #183D2B;
+  --green-light: #315C43;
+  --text: #26352B;
+  --muted: #788477;
+  --border: #E5E5D9;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--green);
+  color: white;
+  padding: 22px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.brand-icon {
+  font-size: 38px;
+}
+
+.brand h1 {
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+main {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+.welcome {
+  padding: 20px 4px 24px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin: 10px 0;
+  color: var(--green);
+}
+
+.welcome p {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: var(--green-light);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 21px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px rgba(35, 55, 38, 0.05);
+}
+
+.card h2 {
+  color: var(--green);
+  font-size: 19px;
+  margin-bottom: 17px;
+}
+
+.next-collection {
+  background: #E5EBDD;
+  border: none;
+  padding: 25px 21px;
+}
+
+.next-collection h2 {
+  margin: 12px 0 7px;
+  font-size: 21px;
+}
+
+.next-collection p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.bin-item {
+  background: #F7F7F1;
+  border-radius: 14px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bin-item span {
+  font-size: 27px;
+}
+
+.bin-item strong {
+  font-size: 13px;
+  color: var(--green);
+}
+
+.bin-item small {
+  color: var(--muted);
+}
+
+.card > p {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 12px 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 360px) {
+  .bin-grid {
+    grid-template-columns: 1fr;
+  }
+}
