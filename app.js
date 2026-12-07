@@ -1,3 +1,5 @@
+import { LocalNotifications } from '@capacitor/local-notifications';
+import { Capacitor } from '@capacitor/core';
 const settings = {
   commune: "Hesdin-l'Abbé",
   postalCode: "62360",
