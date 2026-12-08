@@ -8,11 +8,12 @@
 :root {
   --bg: #F4F1E8;
   --card: #FFFFFF;
-  --green: #183D2B;
-  --green-light: #315C43;
-  --text: #26352B;
-  --muted: #788477;
-  --border: #E5E5D9;
+  --green: #718B76;
+  --green-light: #8B765B;
+  --text: #3D463D;
+  --muted: #817F72;
+  --border: #E5E0D5;
+  --brown: #8B765B;
 }
 
 body {
