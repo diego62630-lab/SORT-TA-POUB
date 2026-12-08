@@ -24,9 +24,10 @@ body {
 }
 
 .topbar {
-  background: var(--green);
+  background: #5E755F;
   color: white;
   padding: 22px 18px;
+  box-shadow: 0 4px 12px rgba(50, 65, 48, 0.12);
 }
 
 .brand {
