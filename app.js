@@ -231,7 +231,7 @@ if (Capacitor.isNativePlatform()) {
 }
 
 form.reset();
-
+});
 list.addEventListener("click", event => {
   const id = Number(event.target.dataset.delete);
 
