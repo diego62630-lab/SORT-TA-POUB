@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "sort-ta-poub-v2";
+const CACHE_NAME = "sort-ta-poub-v3";
 
 const FILES_TO_CACHE = [
   "./",
