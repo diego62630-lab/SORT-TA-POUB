@@ -311,4 +311,31 @@ footer {
   align-items: center;
   gap: 3px;
 }
+/* RÉGLAGE DE L'HEURE */
 
+#reminderTime {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: 2px solid #DCE4D9;
+  border-radius: 16px;
+  background: #F4F1E8;
+  color: #718B76;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+  accent-color: #718B76;
+}
+
+#reminderTime:focus {
+  border-color: #718B76;
+  box-shadow: 0 0 0 3px rgba(113, 139, 118, 0.15);
+}
+
+#reminderStatus {
+  color: #718B76;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 12px;
+}
