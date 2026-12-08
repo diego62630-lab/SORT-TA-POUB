@@ -274,8 +274,12 @@ async function programmerRappels() {
       .map((item, index) => {
         const dateRappel = new Date(item.date + "T00:00:00");
         dateRappel.setDate(dateRappel.getDate() - 1);
-        dateRappel.setHours(settings.reminderHour, 0, 0, 0);
-
+        dateRappel.setHours(
+  settings.reminderHour,
+  settings.reminderMinute,
+  0,
+  0
+);
         return {
           id: index + 1,
           title: "SORT-TA-POUB 🌿",
