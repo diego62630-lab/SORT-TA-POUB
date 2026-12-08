@@ -1,4 +1,4 @@
-
+e
 * {
   margin: 0;
   padding: 0;
@@ -193,16 +193,36 @@ footer {
 }
 
 #collectionForm button,
-#notificationButton {
+#notificationButton,
+#saveReminderTime {
   border: none;
-  border-radius: 13px;
-  padding: 15px;
+  border-radius: 16px;
+  padding: 15px 18px;
   background: var(--green);
   color: white;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
   margin-top: 10px;
+  box-shadow: 0 4px 10px rgba(113, 139, 118, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#collectionForm button:active,
+#notificationButton:active,
+#saveReminderTime:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+#notificationButton {
+  width: 100%;
+  background: var(--brown);
+}
+
+#saveReminderTime {
+  width: 100%;
+  background: var(--brown);
 }
 
 #notificationButton {
