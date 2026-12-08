@@ -296,7 +296,25 @@ async function programmerRappels() {
 }
 
 displayCollections();
+const reminderTimeInput = document.getElementById("reminderTime");
+const saveReminderTimeButton = document.getElementById("saveReminderTime");
+const reminderStatus = document.getElementById("reminderStatus");
 
+saveReminderTimeButton.addEventListener("click", async () => {
+  const [hour, minute] = reminderTimeInput.value.split(":").map(Number);
+
+  settings.reminderHour = hour;
+  settings.reminderMinute = minute;
+
+  localStorage.setItem("sorttapoub_reminder_hour", hour);
+  localStorage.setItem("sorttapoub_reminder_minute", minute);
+
+  if (Capacitor.isNativePlatform()) {
+    await programmerRappels();
+  }
+
+  reminderStatus.textContent = "Heure du rappel enregistrée ! 🌿";
+});
 if (Capacitor.isNativePlatform()) {
   programmerRappels();
 }
