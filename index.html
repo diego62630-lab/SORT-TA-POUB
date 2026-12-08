@@ -71,7 +71,14 @@ z
     <section class="card">
       <h2>Mes réglages</h2>
       <p>Commune : <strong>Hesdin-l'Abbé (62360)</strong></p>
-      <p>Rappel : <strong>La veille à 19 h</strong></p>
+      <p>
+  Heure du rappel :
+  <input type="time" id="reminderTime" value="19:00">
+</p>
+<button type="button" id="saveReminderTime">
+  Enregistrer l'heure
+</button>
+<p id="reminderStatus"></p>
       <p>Calendrier : <strong>Configuration automatique à venir</strong></p>
     </section>
   </main>
