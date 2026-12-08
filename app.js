@@ -3,7 +3,8 @@ import { Capacitor } from '@capacitor/core';
 const settings = {
   commune: "Hesdin-l'Abbé",
   postalCode: "62360",
-  reminderHour: 19
+  reminderHour: Number(localStorage.getItem("sorttapoub_reminder_hour") || 19),
+  reminderMinute: Number(localStorage.getItem("sorttapoub_reminder_minute") || 0)
 };
 
 const STORAGE_KEY = "sorttapoub_collections";
