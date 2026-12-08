@@ -225,10 +225,7 @@ footer {
   background: var(--brown);
 }
 
-#notificationButton {
-  width: 100%;
-  background: var(--green-light);
-}
+
 
 #collectionList {
   margin-top: 25px;
