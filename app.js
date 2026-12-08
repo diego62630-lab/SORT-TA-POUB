@@ -236,10 +236,9 @@ list.addEventListener("click", event => {
   const id = Number(event.target.dataset.delete);
 
   if (!id) return;
-
-  collections = collections.filter(item => item.id !== id);
-  saveCollections();
-  displayCollections();
+collections = collections.filter(item => item.id !== id);
+saveCollections();
+displayCollections();
 });
 async function enableNotifications() {
   try {
