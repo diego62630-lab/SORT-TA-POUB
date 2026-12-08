@@ -255,7 +255,8 @@ async function enableNotifications() {
     alert("Impossible d'activer les notifications.");
   }
 }
-
+document.getElementById("notificationButton")
+  .addEventListener("click", enableNotifications);
 async function programmerRappels() {
   try {
     const pending = await LocalNotifications.getPending();
