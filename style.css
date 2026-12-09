@@ -23,12 +23,15 @@ body {
   min-height: 100vh;
 }
 
+
 .topbar {
-  background: linear-gradient(135deg, #718B76, #8FA18A);
+  background: #718B76 !important;
   color: #FFFFFF;
   padding: 60px 20px 28px;
-  box-shadow: 0 5px 16px rgba(61, 70, 61, 0.12);
+  box-shadow: none;
+  opacity: 1;
 }
+
 
 .brand {
   display: flex;
