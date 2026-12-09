@@ -1,20 +1,16 @@
-z
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#183D2B">
+  <meta name="theme-color" content="#5E755F">
   <meta name="description" content="SORT-TA-POUB : tes rappels de collecte des déchets.">
   <title>SORT-TA-POUB</title>
+
   <link rel="manifest" href="manifest.json">
-  <style>
-  .topbar {
-    background: red !important;
-  }
-</style>
+  <link rel="stylesheet" href="./style.css?v=99">
 </head>
+
 <body>
   <header class="topbar">
     <div class="brand">
@@ -43,27 +39,32 @@ z
 
     <section class="card">
       <h2>Mes poubelles</h2>
+
       <div class="bin-grid">
         <div class="bin-item">
           <span>🗑️</span>
           <strong>Ordures ménagères</strong>
           <small>Grise</small>
         </div>
+
         <div class="bin-item">
           <span>♻️</span>
           <strong>Emballages</strong>
           <small>Jaune</small>
         </div>
+
         <div class="bin-item">
           <span>📦</span>
           <strong>Papiers et cartons</strong>
           <small>Bleue</small>
         </div>
+
         <div class="bin-item">
           <span>🍾</span>
           <strong>Verre</strong>
           <small>Verte</small>
         </div>
+
         <div class="bin-item">
           <span>🍃</span>
           <strong>Déchets verts</strong>
@@ -74,15 +75,20 @@ z
 
     <section class="card">
       <h2>Mes réglages</h2>
+
       <p>Commune : <strong>Hesdin-l'Abbé (62360)</strong></p>
+
       <p>
-  Heure du rappel :
-  <input type="time" id="reminderTime" value="19:00">
-</p>
-<button type="button" id="saveReminderTime">
-  Enregistrer l'heure
-</button>
-<p id="reminderStatus"></p>
+        Heure du rappel :
+        <input type="time" id="reminderTime" value="19:00">
+      </p>
+
+      <button type="button" id="saveReminderTime">
+        Enregistrer l'heure
+      </button>
+
+      <p id="reminderStatus"></p>
+
       <p>Calendrier : <strong>Configuration automatique à venir</strong></p>
     </section>
   </main>
