@@ -1,9 +1,9 @@
 
 {
-  "name": "sort-ta-poub",
+  "name": "sors-ta-poub",
   "version": "1.0.0",
   "private": true,
-  "description": "Application Android SORT-TA-POUB",
+  "description": "Application Android SORS-TA-POUB",
   "scripts": {
     "build": "mkdir -p www && cp index.html style.css app.js manifest.json sw.js www/"
   },
