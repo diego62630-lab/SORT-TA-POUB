@@ -1,9 +1,9 @@
 
 {
-  "name": "sort-ta-poub",
+  "name": "sors-ta-poub",
   "version": "1.0.0",
   "private": true,
-  "description": "Application Android SORT-TA-POUB",
+  "description": "Application Android SORS-TA-POUB",
   "scripts": {
     "build": "mkdir -p www resources && cp index.html style.css manifest.json sw.js www/ && cp icon.png resources/icon.png && esbuild app.js --bundle --format=iife --outfile=www/app.js"
   },
